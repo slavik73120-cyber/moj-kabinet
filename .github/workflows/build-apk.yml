@@ -1,0 +1,45 @@
+
+name: Build My Cabinet APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'moj_kabinet_android_studio_project.zip'
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Unpack project
+        run: |
+          unzip -q moj_kabinet_android_studio_project.zip -d extracted
+
+      - name: Build APK
+        run: |
+          gradle --no-daemon -p extracted/MojKabinet assembleDebug
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Moj-Kabinet-APK
+          path: extracted/MojKabinet/app/build/outputs/apk/debug/app-debug.apk
