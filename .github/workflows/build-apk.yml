@@ -28,7 +28,6 @@ jobs:
       - name: Install Android SDK
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
-          ls "$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-35" \
@@ -42,14 +41,14 @@ jobs:
       - name: Unpack project
         run: |
           unzip -q moj_kabinet_android_studio_project.zip -d extracted
-          ls extracted/MojKabinet
+          ls extracted/MojKabinetAndroid
 
       - name: Build APK
         run: |
-          gradle --no-daemon -p extracted/MojKabinet assembleDebug
+          gradle --no-daemon -p extracted/MojKabinetAndroid assembleDebug
 
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
           name: Moj-Kabinet-APK
-          path: extracted/MojKabinet/app/build/outputs/apk/debug/app-debug.apk
+          path: extracted/MojKabinetAndroid/app/build/outputs/apk/debug/app-debug.apk
